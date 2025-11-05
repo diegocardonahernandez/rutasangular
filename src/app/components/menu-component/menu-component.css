@@ -1,0 +1,139 @@
+/* Contenedor del menú */
+#menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  padding: 0.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Items del menú */
+#menu li {
+  position: relative;
+  flex: 1;
+}
+
+/* Enlaces */
+#menu li a {
+  display: block;
+  padding: 1rem 1.5rem;
+  color: #e0e0e0;
+  text-decoration: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de fondo al hover */
+#menu li a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(100, 149, 237, 0.15), transparent);
+  transition: left 0.5s ease;
+}
+
+#menu li a:hover::before {
+  left: 100%;
+}
+
+/* Hover state */
+#menu li a:hover {
+  color: #ffffff;
+  background: rgba(100, 149, 237, 0.1);
+  border-radius: 8px;
+  transform: translateY(-2px);
+}
+
+/* Línea inferior animada */
+#menu li a::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6495ed, #4169e1);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+#menu li a:hover::after {
+  width: 60%;
+}
+
+/* Active/Router link activo */
+#menu li a.active,
+#menu li a[routerLinkActive="active"] {
+  color: #ffffff;
+  background: rgba(100, 149, 237, 0.15);
+  border-radius: 8px;
+  box-shadow: inset 0 0 15px rgba(100, 149, 237, 0.1);
+}
+
+#menu li a.active::after {
+  width: 60%;
+}
+
+/* Separadores entre items (los pipes "|") */
+#menu li a {
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#menu li:last-child a {
+  border-right: none;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  #menu {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+  
+  #menu li a {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0.75rem 1rem;
+  }
+  
+  #menu li:last-child a {
+    border-bottom: none;
+  }
+}
+
+/* Animación de entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#menu li {
+  animation: fadeInUp 0.5s ease backwards;
+}
+
+#menu li:nth-child(1) { animation-delay: 0.1s; }
+#menu li:nth-child(2) { animation-delay: 0.2s; }
+#menu li:nth-child(3) { animation-delay: 0.3s; }
