@@ -1,0 +1,5 @@
+<ul id="menu">
+    @for(num of numerostabla; track num;){
+        <li><a [routerLink]="['/tablamultiplicar/', num]">{{num}}</a></li>
+    }
+</ul>

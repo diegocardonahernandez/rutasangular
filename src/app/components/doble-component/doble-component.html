@@ -1,3 +1,19 @@
 <div>
-    <h2>Número Doble</h2>
+    <h2 style="text-align: center;">Número Doble</h2>
+    <div id="botones" style="width: 100%; display: flex; justify-content: space-between;">
+        <button (click)="goToHome()">Back To Home</button>
+        <button (click)="redirect(4)">Número 4</button>
+        <button (click)="redirect(10)">Número 10</button>
+        <button (click)="redirect(26)">Número 26</button>
+        <button (click)="redirect(55)">Número 55</button>
+    </div>
+    @if(numero){
+    <h2 style="color: blue; text-align: center;">
+        El Doble de {{numero}} es <strong>{{doble}}</strong>
+    </h2>
+    }@else{
+    <h2 style="color: darkred; text-align: center;">
+        No Hemos recibido parámetro
+    </h2>
+    }
 </div>

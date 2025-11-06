@@ -9,6 +9,8 @@ import { MusicaComponent } from './components/musica.component/musica.component'
 import { MenuComponent } from './components/menu-component/menu-component';
 import { NotfoundComponent } from './components/notfound-component/notfound-component';
 import { DobleComponent } from './components/doble-component/doble-component';
+import { TablaMultiplicar } from './components/tabla-multiplicar/tabla-multiplicar';
+import { TablaMultiplicarmenu } from './components/tabla-multiplicarmenu/tabla-multiplicarmenu';
 
 @NgModule({
   declarations: [
@@ -18,7 +20,9 @@ import { DobleComponent } from './components/doble-component/doble-component';
     MusicaComponent,
     MenuComponent,
     NotfoundComponent,
-    DobleComponent
+    DobleComponent,
+    TablaMultiplicar,
+    TablaMultiplicarmenu
   ],
   imports: [
     BrowserModule, routing
